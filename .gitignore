@@ -1,0 +1,81 @@
+# =====================================================================
+# 校伴 Android 客户端 .gitignore
+# 目标：本机能跑、仓库只留"源码 + 文档 + 可复现配置"
+# 原则：构建产物、运行时数据、密钥、安装包、大批量截图一律不入库
+# =====================================================================
+
+# ---------- 构建产物 ----------
+.gradle/
+.kotlin/
+build/
+*/build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.class
+*.dex
+*.hprof
+
+# ---------- IDE（保留 .idea/codeStyles 之类的团队配置时，删掉下一行） ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ---------- 本机配置与签名材料（严禁入库） ----------
+local.properties
+config/local-connection.json
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+signing.properties
+keystore.properties
+
+# ---------- 运行时数据、备份、临时产物（约 7 GB，必须忽略） ----------
+# .runtime 内含后端备份 jar、上传的私有证明图片、连接私钥、测试脚本
+.runtime/
+.runtime-*/
+backups/
+.codex-ui-backup/
+artifacts/
+
+# ---------- 安装包（改走 GitHub Releases 或网盘，不入库） ----------
+*.apk
+*.aab
+*.apks
+release/*.apk
+release/*.aab
+!release/README.md
+
+# ---------- 截图证据 ----------
+# runtime-screenshots 共 1365 张、479 MB，只在本机保留
+# 对外展示请另建 docs/showcase/ 放 10-15 张精选图（那个目录不会被忽略）
+docs/runtime-screenshots/
+
+# 历史设计参考（约 35 MB）：保留 v3 用于说明设计来源，早期版本不入库
+# 如需保留全部设计稿，删除下面两行
+docs/design-concepts/
+docs/design-references-v2/
+
+# ---------- 脚本运行痕迹 ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+hs_err_pid*
+replay_pid*
+*.pid
+
+# ---------- 工具本地状态（含会话与记忆，只留本机） ----------
+.workbuddy/
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

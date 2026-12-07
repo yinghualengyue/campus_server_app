@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/notofonts/noto-cjk/blob/main/Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf",
+  "sha256": "D68BAFCB48A2707749396AA12BBBD833CB70401F3A9A689FD2902C7E0D295964",
+  "bytes": 17773132,
+  "weights": [
+    400,
+    500,
+    600,
+    700
+  ],
+  "license": "NotoSansSC-OFL.txt",
+  "modifications": "None; original variable font bundled unchanged."
+}
